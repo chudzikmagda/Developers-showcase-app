@@ -38,12 +38,21 @@ const MenuLink = styled.a`
   }
 `;
 
-const Menu = (): JSX.Element => {
+interface MenuProps {
+  onMenuItemClick: () => void;
+}
+
+const Menu = ({ onMenuItemClick }: MenuProps): JSX.Element => {
   return (
     <MenuList>
       {mainMenuItems.map((item: Link, index: number) => (
         <MenuItem key={index}>
-          <MenuLink href={item.href} data-anchor={item.anchor} tabIndex={-1}>
+          <MenuLink
+            href={item.href}
+            data-anchor={item.anchor}
+            tabIndex={-1}
+            onClick={onMenuItemClick}
+          >
             {item.label}
           </MenuLink>
         </MenuItem>
