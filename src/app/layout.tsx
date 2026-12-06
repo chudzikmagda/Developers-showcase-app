@@ -15,6 +15,7 @@ const montserrat: NextFont = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   ...buildSeoMetadata({
     title: "Magda Chudzik - Software Engineer and UI/UX Designer",
     description:
