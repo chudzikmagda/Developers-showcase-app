@@ -15,7 +15,7 @@ const HamburgerButton = styled.button`
   border: 0;
   outline: none;
   overflow: hidden;
-  z-index: 1;
+  z-index: 51;
 
   @media (min-width: ${Breakpoints.DESKTOP}) {
     width: var(--navbar-height);
