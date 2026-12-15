@@ -5,11 +5,13 @@ import { Breakpoints } from "@/shared/types/breakpoints.types";
 export const SectionWrapper = styled.section`
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: auto auto;
   align-items: center;
+  align-content: center;
   justify-content: center;
-  row-gap: calc(var(--basic-spacer) * 2);
-  height: calc(100vh - var(--navbar-height));
+  row-gap: clamp(0.5rem, 2vh, 1rem);
+  min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--navbar-height) var(--basic-spacer) var(--basic-spacer)
     var(--basic-spacer);
   background: var(--secondary-color) url("/images/bg-section-welcome.svg")
@@ -17,9 +19,22 @@ export const SectionWrapper = styled.section`
   text-align: center;
   box-sizing: border-box;
 
-  @media (min-width: ${Breakpoints.MOBILE}) {
+  @media (orientation: landscape) and (max-height: 500px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+
+    > div:last-child {
+      width: 100%;
+      max-width: calc(100vh - var(--navbar-height));
+      justify-self: center;
+    }
+  }
+
+  @media (min-width: ${Breakpoints.DESKTOP}) and (orientation: landscape) {
+    min-height: calc(100vh - var(--navbar-height));
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr;
+    align-content: stretch;
     column-gap: calc(var(--basic-spacer) * 6);
     padding: var(--navbar-height);
   }
@@ -39,6 +54,10 @@ export const H1Heading = styled.h1`
   max-width: 18ch;
   margin-left: auto;
   margin-right: auto;
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    font-size: clamp(1.25rem, 6vh, 1.6rem);
+  }
 `;
 
 export const H3Heading = styled.h3`

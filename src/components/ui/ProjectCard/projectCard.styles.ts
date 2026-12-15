@@ -7,6 +7,7 @@ export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
 
   @media (min-width: ${Breakpoints.MOBILE}) {
     gap: 1.5rem;
@@ -14,6 +15,7 @@ export const Content = styled.div`
 `;
 
 export const Visual = styled.div`
+  width: 100%;
   margin-bottom: 2rem;
 `;
 
