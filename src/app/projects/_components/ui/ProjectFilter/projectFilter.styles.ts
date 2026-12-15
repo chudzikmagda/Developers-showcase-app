@@ -84,5 +84,6 @@ export const FilterButtonsWrapper = styled.div<{ $isOpen: boolean }>`
   @media (min-width: ${Breakpoints.MOBILE}) {
     width: 100%;
     justify-content: center;
+    flex-wrap: wrap;
   }
 `;
